@@ -1,0 +1,11 @@
+WHERE: Là bộ lọc đầu vào  máy tính chưa gom nhóm nên nó không biết tổng (SUM) là bao nhiêu để mà lọc
+
+Thứ tự chạy của SQL: FROM -> WHERE  -> GROUP BY  -> HAVING
+Chỉ cần đổi AND SUM... ở dòng WHERE xuống thành một dòng HAVING riêng biệt ở dưới cùng.
+
+SQL
+SELECT city, SUM(total_price) AS revenue
+FROM Bookings
+WHERE status = 'COMPLETED'
+GROUP BY city
+HAVING SUM(total_price) > 0;
